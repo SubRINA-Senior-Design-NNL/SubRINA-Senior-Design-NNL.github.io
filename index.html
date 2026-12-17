@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubRINA | Subaquatic Research Into Naval Applications</title>
+<meta name="description" content="SubRINA is a remotely controlled submersible with a robotic arm, built to inspect and retrieve foreign objects in irradiated water. University of Pittsburgh MEMS Senior Design project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<style>
+  :root {
+    --navy: #1b4766;
+    --navy-deep: #133650;
+    --card: #ffffff;
+    --ink: #1c1c1c;
+    --muted: #4a5560;
+    --blue: #7ec4ea;
+    --blue-line: #4aa8e0;
+    --green: #66d24a;
+    --green-deep: #3f9e2c;
+    --peach: #f4c3a8;
+    --red: #e0322b;
+    --radius: 44px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--navy); }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 18px 40px; }
+
+  /* Header banner, like the poster's title strip */
+  header.banner {
+    background: var(--card);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 26px 28px 22px;
+    text-align: center;
+    position: relative;
+  }
+  .banner .course {
+    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); margin: 0;
+  }
+  .banner h1 {
+    font-size: clamp(3rem, 9vw, 5.6rem);
+    line-height: 1; margin: 8px 0 6px; letter-spacing: -.01em;
+    color: #111;
+  }
+  .banner .sub { font-size: clamp(1.05rem, 2.4vw, 1.45rem); margin: 0 0 6px; font-weight: 500; }
+  .banner .team { font-weight: 600; margin: 0; font-size: .98rem; }
+  .banner .meta { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+
+  nav.jump {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 18px 0 4px;
+  }
+  nav.jump a {
+    text-decoration: none; color: #fff; font-weight: 600; font-size: .9rem;
+    padding: 6px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 999px;
+  }
+  nav.jump a:hover, nav.jump a:focus-visible { background: rgba(255,255,255,.14); border-color: #fff; }
+
+  .grid {
+    display: grid; gap: 22px; margin-top: 22px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 34px;
+    grid-column: span 12;
+  }
+  .card h2 {
+    text-align: center; margin: 0 0 14px; font-size: 1.35rem; letter-spacing: .01em;
+  }
+  .card p { margin: 0 0 12px; text-align: justify; hyphens: auto; }
+  .card p:last-child { margin-bottom: 0; }
+
+  @media (min-width: 900px) {
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+  }
+
+  ul.sq { list-style: none; padding: 0; margin: 0; }
+  ul.sq li { position: relative; padding-left: 22px; margin-bottom: 10px; }
+  ul.sq li::before {
+    content: ""; position: absolute; left: 4px; top: .62em;
+    width: 7px; height: 7px; background: #111;
+  }
+  ul.sq ul { margin-top: 6px; }
+  h3 { margin: 18px 0 6px; font-size: 1.02rem; }
+  h3:first-of-type { margin-top: 0; }
+
+  /* Hero image row */
+  .hero-figure {
+    margin: 0; border-radius: 28px; overflow: hidden; background: #eef3f7;
+  }
+  .hero-figure img { width: 100%; height: auto; }
+  figcaption { font-size: .85rem; color: var(--muted); text-align: center; padding: 8px 10px 0; }
+
+  /* Spec callouts, styled like the poster's dimension boxes */
+  .dims { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  .dim {
+    border: 2px solid var(--blue-line); padding: 6px 16px; font-weight: 700; font-size: 1.05rem;
+    background: #fff; text-align: center; min-width: 120px;
+  }
+  .dim small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted); }
+
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+  .part {
+    border-radius: 18px; padding: 12px 14px; background: #f2f7fa; border-left: 6px solid var(--green);
+  }
+  .part b { display: block; }
+  .part span { font-size: .9rem; color: var(--muted); }
+
+  /* Results with thumbnails */
+  .result { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; margin-bottom: 18px; }
+  .result:last-child { margin-bottom: 0; }
+  .result img { border-radius: 10px; width: 150px; height: 110px; object-fit: cover; background: #dde6ec; }
+  .result p { margin: 0; text-align: left; }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } .result img { width: 100%; height: 180px; } }
+
+  /* Next steps arrows */
+  .steps { display: grid; gap: 16px; }
+  .step { display: grid; grid-template-columns: 170px 1fr; align-items: center; }
+  .step .tag {
+    background: var(--blue); border: 1.5px solid #3c7aa0; border-radius: 12px;
+    padding: 12px 10px; font-weight: 700; text-align: center; position: relative; z-index: 1;
+  }
+  .step .arrow {
+    background: var(--peach); padding: 14px 56px 14px 18px; margin-left: -4px;
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%);
+    min-height: 60px; display: flex; align-items: center;
+  }
+  @media (max-width: 560px) { .step { grid-template-columns: 1fr; } .step .arrow { margin: -4px 0 0; } }
+
+  /* Team */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .member {
+    text-align: center; padding: 18px 10px; border-radius: 24px; background: #f2f7fa;
+  }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px;
+    display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; color: #fff;
+    background: var(--navy);
+    box-shadow: inset 0 0 0 4px var(--green);
+  }
+  .member b { display: block; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 18px; background: #dde6ec; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy); color: #fff; text-decoration: none; font-weight: 700;
+    padding: 12px 22px; border-radius: 999px;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--navy-deep); }
+  .center { text-align: center; }
+
+
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+  .stat { text-align:center; padding:16px 8px; border-radius:24px; background:#f2f7fa; }
+  .stat b { display:block; font-size:2rem; line-height:1.1; color:var(--navy); }
+  .stat span { font-size:.88rem; color:var(--muted); }
+  .feature { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:center; margin-bottom:26px; }
+  .feature:last-child { margin-bottom:0; }
+  .feature img { border-radius:22px; width:100%; background:#000; }
+  .feature h3 { margin:0 0 6px; font-size:1.15rem; }
+  .feature p { text-align:left; }
+  .feature.flip > :first-child { order:2; }
+  @media (max-width:760px){ .feature{grid-template-columns:1fr;} .feature.flip > :first-child{order:0;} }
+  .team-photo { border-radius:24px; width:100%; max-height:520px; object-fit:cover; object-position:center 60%; margin-bottom:18px; }
+  footer { color: rgba(255,255,255,.8); text-align: center; font-size: .85rem; margin-top: 28px; }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Subaquatic Research Into Naval Applications</p>
+    <p class="team">Joseph Long, Tim McCloskey, Soumik Chakraborty, David Hand, Reuel John</p>
+    <p class="meta">Mechanical &amp; Materials Science · Swanson School of Engineering · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#abstract">Abstract</a>
+    <a href="#design">Design</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#results">Results</a>
+    <a href="#discussion">Discussion</a>
+    <a href="#next">Next Steps</a>
+    <a href="#team">Team</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card span-5" id="abstract">
+      <h2>Abstract</h2>
+      <p>In the nuclear industry, it is very common for plants to have spent fuel pools and wastewater tanks filled with irradiated water. However, the tanks need to be inspected for faults, and any foreign objects need to be retrieved. The current process involves draining and storing the contaminated water so that a trained individual can go in and manually inspect. This process is both hazardous and costly.</p>
+      <p>Introducing SubRINA, an RCSV aimed to retrieve foreign objects underwater in irradiated environments. This prototype contains a 3 DOF robot arm coupled to a 6 DOF open hull submersible. A dynamic model of the robot arm was made for control, along with custom code to control an 8-thruster configuration to achieve complete spatial motion.</p>
+      <p>The central aluminum pressure vessel houses the flight controller and power electronics and is capped on either end with epoxied end caps. Testing for the project was completed at a lake where the complete capabilities of the sub were tested.</p>
+    </section>
+
+    <section class="card span-7" id="design">
+      <h2>CAD Model</h2>
+      <figure class="hero-figure">
+        <img src="images/cad.jpg" alt="CAD render of SubRINA: a black aluminum pressure vessel in a clear acrylic frame, with eight green thrusters and a robotic arm at the front">
+      </figure>
+      <div class="dims" aria-label="Overall dimensions">
+        <div class="dim">25.7″<small>Length</small></div>
+        <div class="dim">16.6″<small>Width</small></div>
+        <div class="dim">12.5″<small>Height</small></div>
+      </div>
+      <div class="parts">
+        <div class="part"><b>8 Thrusters</b><span>Full six-degree-of-freedom motion</span></div>
+        <div class="part"><b>Aluminum Pressure Vessel</b><span>Houses flight controller and power electronics</span></div>
+        <div class="part"><b>Acrylic Frame</b><span>Open hull structure</span></div>
+        <div class="part"><b>Robotic Arm</b><span>3 DOF, servo-driven gripper</span></div>
+      </div>
+    </section>
+
+
+    <section class="card span-12" aria-label="By the numbers">
+      <h2>By the Numbers</h2>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>Thrusters, 6 degrees of freedom</span></div>
+        <div class="stat"><b>3 DOF</b><span>Robotic arm, lifts 2 lbs</span></div>
+        <div class="stat"><b>15 min</b><span>Runtime in lake testing</span></div>
+        <div class="stat"><b>~16.5 lbs</b><span>Vehicle weight (~19.5 lbs buoyancy)</span></div>
+        <div class="stat"><b>484</b><span>Total components</span></div>
+        <div class="stat"><b>~$893</b><span>Total build cost</span></div>
+      </div>
+    </section>
+
+
+    <section class="card span-12" id="how">
+      <h2>How It Works</h2>
+      <div class="feature">
+        <img src="images/thrusters.png" alt="Diagram of the eight thruster positions on the frame, with arrows showing thrust directions" style="background:#fff">
+        <div><h3>Propulsion</h3><p>Eight thrusters in an in-facing configuration give SubRINA full six-degree-of-freedom motion. Custom control code combines thruster outputs by superposition, so moves like forward plus sideways, or a reverse yaw, come from mixing simple thrust combinations.</p></div>
+      </div>
+      <div class="feature flip">
+        <img src="images/arm-cad.jpg" alt="CAD model of the robotic arm with its layered curved gripper">
+        <div><h3>Robotic Arm</h3><p>A 3 DOF servo-driven arm, about 20.7&Prime; long, picks up foreign objects. A dynamic model tracks the vehicle's center of gravity as the arm moves, and software limits keep the arm inside safe bounds.</p></div>
+      </div>
+      <div class="feature">
+        <img src="images/pressure-vessel.jpg" alt="Cutaway CAD view of the aluminum tube with the flight controller and power distribution inside">
+        <div><h3>Electronics &amp; Pressure Vessel</h3><p>A Navigator flight controller and power distribution board sit inside a sealed aluminum tube with epoxied end caps. The front end cap carries a forward camera and a downward camera for the operator.</p></div>
+      </div>
+      <div class="feature flip">
+        <img src="images/ui.png" alt="Operator interface showing camera feeds, a 3D wireframe, live center-of-gravity display and thruster outputs" style="background:#fff">
+        <div><h3>Operator Interface</h3><p>The pilot sees the front and down camera feeds alongside a 3D wireframe of the vehicle, a live center-of-gravity display and the output of every thruster.</p></div>
+      </div>
+    </section>
+
+    <section class="card span-5" id="requirements">
+      <h2>Focused Requirements</h2>
+      <h3>Physical</h3>
+      <ul class="sq">
+        <li>Grasp and hold objects of various sizes of at least 2 lbs</li>
+        <li>Fit through an opening of 15″ × 23″
+          <ul class="sq"><li>Stretch: 15″ × 18″</li></ul>
+        </li>
+      </ul>
+      <h3>Environmental</h3>
+      <ul class="sq">
+        <li>Operate in an unlit environment</li>
+      </ul>
+      <h3>Operational</h3>
+      <ul class="sq">
+        <li>Tethered connection</li>
+        <li>Active buoyancy control to hold position</li>
+        <li>Operated by basic controllers</li>
+        <li>Retrieve a specimen from an array of square containers with a 1-foot gap</li>
+      </ul>
+    </section>
+
+    <section class="card span-7" id="results">
+      <h2>Results</h2>
+      <div class="result">
+        <img src="images/result-arm.jpg" alt="The robotic arm holding a 2 lb object during dry testing">
+        <p>The robotic arm was able to successfully hoist a 2 lb object in a dry environment and hold it in position based on user inputs into a dynamic model. At max extension, the electronics system was pulling about 6.1 A.</p>
+      </div>
+      <div class="result">
+        <img src="images/result-lake.jpg" alt="SubRINA underwater during lake testing, thrusters visible">
+        <p>Was able to move the sub with 8 thrusters and achieve a runtime of 15 minutes during testing.</p>
+      </div>
+      <div class="result">
+        <img src="images/result-water.jpg" alt="Team members lowering SubRINA into the lake for testing">
+        <p>Waterproofing was not completely successful, as water was able to enter the submersible and servo motors during testing.</p>
+      </div>
+    </section>
+
+    <section class="card span-6" id="discussion">
+      <h2>Discussion</h2>
+      <ul class="sq">
+        <li>A dynamic model of the robot arm allowed the center of gravity to be calculated as the arm moved relative to the base of the hull.</li>
+        <li>The 8-thruster configuration was successfully able to achieve six degrees of freedom.</li>
+        <li>The waterproof hull design did not hold up due to imperfections in the aluminum tube, difficulty in assembling the end caps and incomplete application of the sealant. Similarly, servos leaked mineral oil from the shaft outlet and screw holes.</li>
+        <li>Limits were put on the robot arm, and it was successfully demonstrated that they will not be breached.</li>
+      </ul>
+    </section>
+
+    <section class="card span-6" id="next">
+      <h2>Next Steps</h2>
+      <div class="steps">
+        <div class="step"><div class="tag">Tether Design</div><div class="arrow">Neutrally buoyant</div></div>
+        <div class="step"><div class="tag">Better Waterproofing</div><div class="arrow">Ensuring no leakage into the submersible</div></div>
+        <div class="step"><div class="tag">Radiation Proofing</div><div class="arrow">Ensuring radiation proofing under operating conditions</div></div>
+      </div>
+    </section>
+
+    <section class="card span-12" id="gallery">
+      <h2>Build &amp; Testing</h2>
+      <div class="gallery">
+        <figure><img src="images/prototype.jpg" alt="The finished SubRINA prototype on pavement, with green thrusters and wiring visible" loading="lazy"><figcaption>Final prototype</figcaption></figure>
+        <figure><img src="images/lakeside.jpg" alt="SubRINA sitting on the pavement by the lake before testing" loading="lazy"><figcaption>Ready for the lake</figcaption></figure>
+        <figure><img src="images/team-build.jpg" alt="Team members assembling the submersible on a lab bench" loading="lazy"><figcaption>Assembly in the lab</figcaption></figure>
+        <figure><img src="images/gripper-build.jpg" alt="3D-printed gripper fingers laid out on a workbench" loading="lazy"><figcaption>Printed gripper</figcaption></figure>
+        <figure><img src="images/lab-testing.jpg" alt="A team member running a tank test in the lab with a laptop" loading="lazy"><figcaption>Tank testing</figcaption></figure>
+        <figure><img src="images/assembly.jpg" alt="Wiring the submersible on the workbench" loading="lazy"><figcaption>Wiring the electronics</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card span-8" id="team">
+      <h2>The Team</h2>
+      <img class="team-photo" src="images/team.jpg" alt="The SubRINA team crouched beside the submersible at the lake on a sunny day" loading="lazy">
+      <div class="team-grid">
+        <div class="member"><div class="avatar" aria-hidden="true">JL</div><b>Joseph Long</b></div>
+        <div class="member"><div class="avatar" aria-hidden="true">TM</div><b>Tim McCloskey</b></div>
+        <div class="member"><div class="avatar" aria-hidden="true">SC</div><b>Soumik Chakraborty</b></div>
+        <div class="member"><div class="avatar" aria-hidden="true">DH</div><b>David Hand</b></div>
+        <div class="member"><div class="avatar" aria-hidden="true">RJ</div><b>Reuel John</b></div>
+      </div>
+    </section>
+
+    <section class="card span-4">
+      <h2>Code &amp; Files</h2>
+      <p class="center" style="text-align:center">Control code, models and project files are on GitHub.</p>
+      <p class="center" style="text-align:center">
+        <a class="btn" href="https://github.com/PerfectDamage39/Senior_Design">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View the repository
+        </a>
+      </p>
+    </section>
+
+    <section class="card span-12" id="acknowledgements">
+      <h2>Acknowledgements</h2>
+      <p style="text-align:center">We would like to thank the Naval Nuclear Laboratory for their continued support throughout this project. Additionally, we would like to thank Dr. Schmidt for his advising, along with Dr. Cole, Dr. Ramezanpour and Dr. Sakurahara for their help.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>
