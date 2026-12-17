@@ -144,7 +144,7 @@
   @media (max-width: 560px) { .step { grid-template-columns: 1fr; } .step .arrow { margin: -4px 0 0; } }
 
   /* Team */
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
   .member {
     text-align: center; padding: 18px 10px; border-radius: 24px; background: #f2f7fa;
   }
@@ -155,6 +155,13 @@
     box-shadow: inset 0 0 0 4px var(--green);
   }
   .member b { display: block; }
+  .contact { display: grid; gap: 6px; margin-top: 10px; justify-items: center; }
+  .contact a {
+    display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 600;
+    text-decoration: none; color: var(--navy); padding: 4px 10px; border-radius: 999px;
+    background: #fff; border: 1.5px solid #cfdde7; overflow-wrap: anywhere;
+  }
+  .contact a:hover, .contact a:focus-visible { border-color: var(--navy); background: #e8f1f7; }
 
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
   .gallery figure { margin: 0; }
@@ -336,19 +343,39 @@
       </div>
     </section>
 
-    <section class="card span-8" id="team">
+    <section class="card span-12" id="team">
       <h2>The Team</h2>
       <img class="team-photo" src="images/team.jpg" alt="The SubRINA team crouched beside the submersible at the lake on a sunny day" loading="lazy">
       <div class="team-grid">
-        <div class="member"><div class="avatar" aria-hidden="true">JL</div><b>Joseph Long</b></div>
-        <div class="member"><div class="avatar" aria-hidden="true">TM</div><b>Tim McCloskey</b></div>
-        <div class="member"><div class="avatar" aria-hidden="true">SC</div><b>Soumik Chakraborty</b></div>
-        <div class="member"><div class="avatar" aria-hidden="true">DH</div><b>David Hand</b></div>
-        <div class="member"><div class="avatar" aria-hidden="true">RJ</div><b>Reuel John</b></div>
+        <div class="member"><div class="avatar" aria-hidden="true">JL</div><b>Joseph Long</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/josephclong3/" target="_blank" rel="noopener" aria-label="Joseph Long on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:jcl128@pitt.edu" aria-label="Email Joseph Long"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>jcl128@pitt.edu</a>
+          </div></div>
+        <div class="member"><div class="avatar" aria-hidden="true">TM</div><b>Tim McCloskey</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/timothy-mccloskey-991291305/" target="_blank" rel="noopener" aria-label="Tim McCloskey on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:tpm55@pitt.edu" aria-label="Email Tim McCloskey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>tpm55@pitt.edu</a>
+          </div></div>
+        <div class="member"><div class="avatar" aria-hidden="true">SC</div><b>Soumik Chakraborty</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/soumikchakraborty39/" target="_blank" rel="noopener" aria-label="Soumik Chakraborty on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:soc106@pitt.edu" aria-label="Email Soumik Chakraborty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>soc106@pitt.edu</a>
+          </div></div>
+        <div class="member"><div class="avatar" aria-hidden="true">DH</div><b>David Hand</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/david-hand-9a42692b4/" target="_blank" rel="noopener" aria-label="David Hand on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:djh153@pitt.edu" aria-label="Email David Hand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>djh153@pitt.edu</a>
+          </div></div>
+        <div class="member"><div class="avatar" aria-hidden="true">RJ</div><b>Reuel John</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/reuelrjohn/" target="_blank" rel="noopener" aria-label="Reuel John on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:rrj20@pitt.edu" aria-label="Email Reuel John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>rrj20@pitt.edu</a>
+          </div></div>
       </div>
     </section>
 
-    <section class="card span-4">
+    <section class="card span-12">
       <h2>Code &amp; Files</h2>
       <p class="center" style="text-align:center">Control code, models and project files are on GitHub.</p>
       <p class="center" style="text-align:center">
