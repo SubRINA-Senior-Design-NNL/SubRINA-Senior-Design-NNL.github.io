@@ -187,7 +187,8 @@
   .feature p { text-align:left; }
   .feature.flip > :first-child { order:2; }
   @media (max-width:760px){ .feature{grid-template-columns:1fr;} .feature.flip > :first-child{order:0;} }
-  .team-photo { border-radius:24px; width:100%; max-height:520px; object-fit:cover; object-position:center 60%; margin-bottom:18px; }
+  @media (min-width: 1000px) { .team-grid { grid-template-columns: repeat(5, 1fr); } }
+  .team-photo { border-radius:24px; width:100%; max-height:520px; object-fit:cover; object-position:center 40%; margin-bottom:18px; }
   footer { color: rgba(255,255,255,.8); text-align: center; font-size: .85rem; margin-top: 28px; }
   footer a { color: #fff; }
   nav.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
@@ -246,7 +247,7 @@
 
     <section class="card span-12" id="award" aria-labelledby="award-title">
       <div class="award">
-        <img src="images/expo-award.jpg" alt="The five SubRINA team members in matching blue Sub-RINA shirts, wearing gold medals in front of the Pitt Swanson Engineering Design Expo screen">
+        <img src="images/expo-booth.jpg" alt="The SubRINA booth at the Senior Design Expo: the submersible on a stand in front of the project poster, beside a monitor running the pilot simulator">
         <div>
           <p class="medal">🥇 Award</p>
           <h2 id="award-title">First Place, MEMS Category</h2>
@@ -385,22 +386,17 @@
 
     <section class="card span-12" id="team">
       <h2>The Team</h2>
-      <img class="team-photo" src="images/team.jpg" alt="The SubRINA team crouched beside the submersible at the lake on a sunny day" loading="lazy">
+      <img class="team-photo" src="images/expo-award.jpg" alt="From left: Tim McCloskey, Joseph Long, David Hand, Reuel John and Soumik Chakraborty in blue Sub-RINA shirts, wearing their first place medals at the Senior Design Expo" loading="lazy">
       <div class="team-grid">
-        <div class="member"><div class="avatar" aria-hidden="true">JL</div><b>Joseph Long</b>
-          <div class="contact">
-            <a href="https://www.linkedin.com/in/josephclong3/" target="_blank" rel="noopener" aria-label="Joseph Long on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-            <a href="mailto:jcl128@pitt.edu" aria-label="Email Joseph Long"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>jcl128@pitt.edu</a>
-          </div></div>
         <div class="member"><div class="avatar" aria-hidden="true">TM</div><b>Tim McCloskey</b>
           <div class="contact">
             <a href="https://www.linkedin.com/in/timothy-mccloskey-991291305/" target="_blank" rel="noopener" aria-label="Tim McCloskey on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
             <a href="mailto:tpm55@pitt.edu" aria-label="Email Tim McCloskey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>tpm55@pitt.edu</a>
           </div></div>
-        <div class="member"><div class="avatar" aria-hidden="true">SC</div><b>Soumik Chakraborty</b>
+        <div class="member"><div class="avatar" aria-hidden="true">JL</div><b>Joseph Long</b>
           <div class="contact">
-            <a href="https://www.linkedin.com/in/soumikchakraborty39/" target="_blank" rel="noopener" aria-label="Soumik Chakraborty on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-            <a href="mailto:soc106@pitt.edu" aria-label="Email Soumik Chakraborty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>soc106@pitt.edu</a>
+            <a href="https://www.linkedin.com/in/josephclong3/" target="_blank" rel="noopener" aria-label="Joseph Long on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:jcl128@pitt.edu" aria-label="Email Joseph Long"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>jcl128@pitt.edu</a>
           </div></div>
         <div class="member"><div class="avatar" aria-hidden="true">DH</div><b>David Hand</b>
           <div class="contact">
@@ -411,6 +407,11 @@
           <div class="contact">
             <a href="https://www.linkedin.com/in/reuelrjohn/" target="_blank" rel="noopener" aria-label="Reuel John on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
             <a href="mailto:rrj20@pitt.edu" aria-label="Email Reuel John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>rrj20@pitt.edu</a>
+          </div></div>
+        <div class="member"><div class="avatar" aria-hidden="true">SC</div><b>Soumik Chakraborty</b>
+          <div class="contact">
+            <a href="https://www.linkedin.com/in/soumikchakraborty39/" target="_blank" rel="noopener" aria-label="Soumik Chakraborty on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a href="mailto:soc106@pitt.edu" aria-label="Email Soumik Chakraborty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>soc106@pitt.edu</a>
           </div></div>
       </div>
     </section>
