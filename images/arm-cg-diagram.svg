@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-label="Robot arm centre of gravity in two poses">
+<style>.t{font:700 16px Segoe UI,Arial,sans-serif;fill:#1c1c1c}.s{font:12px Segoe UI,Arial,sans-serif;fill:#4a5560}
+.mount{stroke:#1b4766;stroke-width:4}.l1{fill:none;stroke:#8a96a0;stroke-width:9;stroke-linejoin:round}.l2{stroke:#4aa8e0;stroke-width:9}
+.servo{fill:#1b4766}.grip{fill:#e0322b}.cg{fill:#fff;stroke:#3f9e2c;stroke-width:3}.cgp{fill:#fff;stroke:#e0322b;stroke-width:3}.cross{stroke:#1c1c1c;stroke-width:1.5}</style>
+<text x="250" y="28" text-anchor="middle" class="t">Home pose (as the code starts)</text>
+<line x1="10" y1="60" x2="490" y2="60" class="mount"/>
+<text x="490" y="52" text-anchor="end" class="s">underside of the sub (arm mount)</text>
+<polyline points="40,76 39.61610738042879,195.9993859419982 68.9909570641471,196.09335965616407" class="l1"/>
+<line x1="68.9909570641471" y1="196.09335965616407" x2="355.23949227995536" y2="197.00910350909948" class="l2"/><line x1="40" y1="60" x2="40" y2="76" class="mount"/>
+<circle cx="40" cy="76" r="8" class="servo"/><text x="40" y="100" text-anchor="middle" class="s">servo 1</text>
+<circle cx="68.9909570641471" cy="196.09335965616407" r="8" class="servo"/><text x="74.9909570641471" y="184.09335965616407" class="s">servo 2</text>
+<rect x="347.23949227995536" y="189.00910350909948" width="16" height="16" class="grip"/><text x="355.23949227995536" y="223.00910350909948" text-anchor="middle" class="s">gripper</text>
+<circle cx="201.83776489137986" cy="172.80734638094899" r="9" class="cg"/><line x1="192.83776489137986" y1="172.80734638094899" x2="210.83776489137986" y2="172.80734638094899" class="cross"/><line x1="201.83776489137986" y1="163.80734638094899" x2="201.83776489137986" y2="181.80734638094899" class="cross"/>
+<circle cx="270.046625446549" cy="183.56846560200302" r="9" class="cgp"/><line x1="261.046625446549" y1="183.56846560200302" x2="279.046625446549" y2="183.56846560200302" class="cross"/><line x1="270.046625446549" y1="174.56846560200302" x2="270.046625446549" y2="192.56846560200302" class="cross"/>
+<text x="250" y="255.00910350909948" text-anchor="middle" class="s">CG empty (8.1, 4.8) in · holding 1 lb (11.5, 5.4) in</text>
+<text x="750" y="28" text-anchor="middle" class="t">Full horizontal reach</text>
+<line x1="510" y1="60" x2="990" y2="60" class="mount"/>
+<text x="990" y="52" text-anchor="end" class="s">underside of the sub (arm mount)</text>
+<polyline points="540,76 654.0249538084134,113.39398225636273 663.1786890482523,85.48162377201152" class="l1"/>
+<line x1="663.1786890482523" y1="85.48162377201152" x2="949.36769080976" y2="79.572497715505" class="l2"/><line x1="540" y1="60" x2="540" y2="76" class="mount"/>
+<circle cx="540" cy="76" r="8" class="servo"/><text x="540" y="100" text-anchor="middle" class="s">servo 1</text>
+<circle cx="663.1786890482523" cy="85.48162377201152" r="8" class="servo"/><text x="669.1786890482523" y="73.48162377201152" class="s">servo 2</text>
+<rect x="941.36769080976" y="71.572497715505" width="16" height="16" class="grip"/><text x="949.36769080976" y="105.572497715505" text-anchor="middle" class="s">gripper</text>
+<circle cx="778.3085978329045" cy="81.99363778940425" r="9" class="cg"/><line x1="769.3085978329045" y1="81.99363778940425" x2="787.3085978329045" y2="81.99363778940425" class="cross"/><line x1="778.3085978329045" y1="72.99363778940425" x2="778.3085978329045" y2="90.99363778940425" class="cross"/>
+<circle cx="854.3686658528492" cy="80.91709707179676" r="9" class="cgp"/><line x1="845.3686658528492" y1="80.91709707179676" x2="863.3686658528492" y2="80.91709707179676" class="cross"/><line x1="854.3686658528492" y1="71.91709707179676" x2="854.3686658528492" y2="89.91709707179676" class="cross"/>
+<text x="750" y="171.39398225636273" text-anchor="middle" class="s">CG empty (11.9, 0.3) in · holding 1 lb (15.7, 0.2) in</text>
+<g transform="translate(330,282)"><circle cx="0" cy="-4" r="7" class="cg"/><text x="12" y="0" class="s">arm CG, empty</text>
+<circle cx="130" cy="-4" r="7" class="cgp"/><text x="142" y="0" class="s">arm CG, holding 1 lb</text></g>
+</svg>

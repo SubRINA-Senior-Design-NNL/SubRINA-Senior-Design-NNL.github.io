@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Breakdown | SubRINA</title>
+<meta name="description" content="SubRINA prototype cost: bill of materials by subsystem, total build cost and parts already on hand.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner small">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Cost Breakdown</p>
+    <p class="meta">Subaquatic Research Into Naval Applications · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="propulsion.html">Propulsion Subsystem</a>
+    <a href="robot-arm.html">Robot Arm</a>
+    <a href="frame.html">Frame</a>
+    <a href="controls.html">Controls</a>
+    <a href="cost.html" aria-current="page">Cost Breakdown</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card">
+      <h2>Cost Breakdown</h2>
+      <p class="lede">The prototype was built for about $893 from the team's bill of materials, plus a $19.99 battery charger added later. Buying every part new, including the parts the team already had, would have cost $1,181.15.</p>
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><b>$893.29</b><span>prototype cost on the bill of materials</span></div>
+        <div class="stat"><b>$913.28</b><span>with the battery charger added later</span></div>
+        <div class="stat"><b>$1,181.15</b><span>if every part were bought new</span></div>
+        <div class="stat"><b>44%</b><span>of the spend went to the eight thrusters</span></div>
+      </div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Where the Money Went</h2>
+      <div class="bar-row"><span>Propulsion</span><div class="bar-wrap"><div class="bar" style="width:100.0%"></div></div><span class="val">$399.84</span></div>
+<div class="bar-row"><span>Electronics & wiring</span><div class="bar-wrap"><div class="bar" style="width:34.0%"></div></div><span class="val">$135.96</span></div>
+<div class="bar-row"><span>Robot arm</span><div class="bar-wrap"><div class="bar" style="width:27.7%"></div></div><span class="val">$110.61</span></div>
+<div class="bar-row"><span>Sensors, cameras & light</span><div class="bar-wrap"><div class="bar" style="width:21.9%"></div></div><span class="val">$87.49</span></div>
+<div class="bar-row"><span>Hull & sealing</span><div class="bar-wrap"><div class="bar" style="width:19.0%"></div></div><span class="val">$75.91</span></div>
+<div class="bar-row"><span>Power</span><div class="bar-wrap"><div class="bar" style="width:18.8%"></div></div><span class="val">$74.98</span></div>
+<div class="bar-row"><span>Buoyancy</span><div class="bar-wrap"><div class="bar" style="width:7.1%"></div></div><span class="val">$28.49</span></div>
+<div class="bar-row"><span>Frame & hardware</span><div class="bar-wrap"><div class="bar" style="width:0.0%"></div></div><span class="val">$0.00</span></div>
+      <p class="src">Totals by subsystem, from the table below.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Notes on the Numbers</h2>
+      <ul class="sq">
+        <li><b>Parts already on hand:</b> the Navigator flight controller ($220) and five WetLink penetrators ($65) were already available, which is most of the $287.86 gap between the two totals.</li>
+        <li><b>Made in house:</b> the end caps, brackets, camera housings and windows were 3D printed or cut from makerspace acrylic at no cost.</li>
+        <li><b>Shop supplies:</b> fasteners, wire, the 5 V converter, the arm fittings and tube, and the crimper show $0 on the sheet, so they were not bought with project funds.</li>
+        <li><b>Budget:</b> the project allowed $5,000 to $10,000 for the whole system, so the prototype came in far under budget.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Bill of Materials</h2>
+      <div class="table-scroll"><table class="data">
+        <tr><th>Component</th><th class="num">Unit price</th><th class="num">Qty</th><th class="num">Cost to team</th></tr>
+        <tr class="group"><td colspan="3">Hull & sealing</td><td class="num">$75.91</td></tr><tr><td>Pressure vessel tube (5 in aluminum)</td><td class="num">$45.88</td><td class="num">1</td><td class="num">$45.88</td></tr><tr><td>End caps (3D printed)</td><td class="num">–</td><td class="num">2</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>O-rings (Buna-N, pack of 5)</td><td class="num">$4.54</td><td class="num">1 pack (Qty. 5)</td><td class="num">$4.54</td></tr><tr><td>Epoxy resin</td><td class="num">$25.49</td><td class="num">1</td><td class="num">$25.49</td></tr><tr><td>WetLink cable penetrators</td><td class="num">$13.00</td><td class="num">5</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr class="group"><td colspan="3">Frame & hardware</td><td class="num">$0.00</td></tr><tr><td>Acrylic sheet (makerspace)</td><td class="num">–</td><td class="num">0</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Brackets (3D printed)</td><td class="num">–</td><td class="num">30</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Screws</td><td class="num">$15.71</td><td class="num">5</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>Washers</td><td class="num">$8.89</td><td class="num">5 packs (qty. 10)</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>Nuts</td><td class="num">$9.65</td><td class="num">5</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr class="group"><td colspan="3">Propulsion</td><td class="num">$399.84</td></tr><tr><td>Thruster with ESC, clockwise</td><td class="num">$49.98</td><td class="num">4</td><td class="num">$199.92</td></tr><tr><td>Thruster with ESC, counter-clockwise</td><td class="num">$49.98</td><td class="num">4</td><td class="num">$199.92</td></tr><tr class="group"><td colspan="3">Electronics & wiring</td><td class="num">$135.96</td></tr><tr><td>Raspberry Pi 4 Model B</td><td class="num">$92.97</td><td class="num">1</td><td class="num">$92.97</td></tr><tr><td>Navigator flight controller</td><td class="num">$220.00</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>Power distribution block</td><td class="num">$15.99</td><td class="num">1</td><td class="num">$15.99</td></tr><tr><td>Buck converter, 12 V to 5 V</td><td class="num">$9.79</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>Tether, 3 m Fathom</td><td class="num">$27.00</td><td class="num">1</td><td class="num">$27.00</td></tr><tr><td>MOSFET (light control)</td><td class="num">–</td><td class="num">1</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>10 AWG wire</td><td class="num">$8.98</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>14 AWG wire</td><td class="num">$6.98</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>16 AWG wire</td><td class="num">$5.55</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>20 AWG wire</td><td class="num">–</td><td class="num">1</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Wiring connectors</td><td class="num">–</td><td class="num">As needed</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Keyboard</td><td class="num">–</td><td class="num">1</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Topside laptop</td><td class="num">–</td><td class="num">1</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Crimping tool</td><td class="num">$12.99</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr class="group"><td colspan="3">Sensors, cameras & light</td><td class="num">$87.49</td></tr><tr><td>USB cameras (pack of 2)</td><td class="num">$37.98</td><td class="num">1 (pack of 2)</td><td class="num">$37.98</td></tr><tr><td>Camera housings (3D printed)</td><td class="num">–</td><td class="num">2</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>Camera windows (acrylic)</td><td class="num">–</td><td class="num">2</td><td class="num">$0.00 <small>(no cost)</small></td></tr><tr><td>LED light</td><td class="num">$12.99</td><td class="num">1</td><td class="num">$12.99</td></tr><tr><td>Underwater distance sensor</td><td class="num">$27.53</td><td class="num">1</td><td class="num">$27.53</td></tr><tr><td>Temperature sensors (pack of 10)</td><td class="num">$8.99</td><td class="num">1 pack (10)</td><td class="num">$8.99</td></tr><tr class="group"><td colspan="3">Power</td><td class="num">$74.98</td></tr><tr><td>Battery, 12 V 20 Ah LiFePO4</td><td class="num">$54.99</td><td class="num">1</td><td class="num">$54.99</td></tr><tr><td>Battery charger</td><td class="num">$19.99</td><td class="num">1</td><td class="num">$19.99</td></tr><tr class="group"><td colspan="3">Buoyancy</td><td class="num">$28.49</td></tr><tr><td>XPS foam board</td><td class="num">$28.49</td><td class="num">1</td><td class="num">$28.49</td></tr><tr class="group"><td colspan="3">Robot arm</td><td class="num">$110.61</td></tr><tr><td>Servo motors, 150 kg·cm</td><td class="num">$36.87</td><td class="num">3</td><td class="num">$110.61</td></tr><tr><td>Quick-clamp tube fittings</td><td class="num">$16.41</td><td class="num">4</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr><td>Aluminum arm tube, 7/8 in</td><td class="num">$15.77</td><td class="num">1</td><td class="num">$0.00 <small>(on hand)</small></td></tr><tr class="total"><td colspan="3">Total spent on the prototype</td><td class="num">$913.28</td></tr>
+      </table></div>
+      <p class="src">From the team's "BoM (Final Design &amp; Prototype)" sheet, prototype tab, last updated December 16, 2026. The sheet's $893.29 total does not include the battery charger, which was added below the table.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>
