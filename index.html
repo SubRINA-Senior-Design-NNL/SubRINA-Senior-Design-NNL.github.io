@@ -129,19 +129,27 @@
   .result p { margin: 0; text-align: left; }
   @media (max-width: 560px) { .result { grid-template-columns: 1fr; } .result img { width: 100%; height: 180px; } }
 
-  /* Next steps arrows */
-  .steps { display: grid; gap: 16px; }
-  .step { display: grid; grid-template-columns: 170px 1fr; align-items: center; }
+  /* Next steps: every row the same height so labels and arrow tips line up */
+  .steps { display: grid; gap: 14px; }
+  .step {
+    display: grid; grid-template-columns: minmax(130px, 38%) 1fr;
+    align-items: stretch; min-height: 84px;
+  }
   .step .tag {
-    background: var(--blue); border: 1.5px solid #3c7aa0; border-radius: 12px;
-    padding: 12px 10px; font-weight: 700; text-align: center; position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: var(--blue); border: 1.5px solid #3c7aa0; border-right: 0;
+    border-radius: 14px 0 0 14px; padding: 10px 12px; font-weight: 700; line-height: 1.3;
   }
   .step .arrow {
-    background: var(--peach); padding: 14px 56px 14px 18px; margin-left: -4px;
-    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%);
-    min-height: 60px; display: flex; align-items: center;
+    display: flex; align-items: center;
+    background: var(--peach); padding: 10px 44px 10px 20px; line-height: 1.4;
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%);
   }
-  @media (max-width: 560px) { .step { grid-template-columns: 1fr; } .step .arrow { margin: -4px 0 0; } }
+  @media (max-width: 480px) {
+    .step { grid-template-columns: 1fr; min-height: 0; }
+    .step .tag { border-right: 1.5px solid #3c7aa0; border-bottom: 0; border-radius: 14px 14px 0 0; }
+    .step .arrow { clip-path: none; border-radius: 0 0 14px 14px; padding: 12px 18px; justify-content: center; text-align: center; }
+  }
 
   /* Team */
   .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
@@ -188,6 +196,8 @@
   .feature.flip > :first-child { order:2; }
   @media (max-width:760px){ .feature{grid-template-columns:1fr;} .feature.flip > :first-child{order:0;} }
   @media (min-width: 1000px) { .team-grid { grid-template-columns: repeat(5, 1fr); } }
+  .test-day { margin: 0 0 22px; }
+  .test-day img { width: 100%; height: 320px; object-fit: cover; object-position: center 47%; border-radius: 22px; }
   .team-photo { border-radius:24px; width:100%; max-height:520px; object-fit:cover; object-position:center 40%; margin-bottom:18px; }
   footer { color: rgba(255,255,255,.8); text-align: center; font-size: .85rem; margin-top: 28px; }
   footer a { color: #fff; }
@@ -339,6 +349,10 @@
 
     <section class="card span-7" id="results">
       <h2>Results</h2>
+      <figure class="test-day">
+        <img src="images/team.jpg" alt="The SubRINA team crouched beside the submersible at the lake on a sunny day" loading="lazy">
+        <figcaption>Lake test day, where we ran our in-water tests</figcaption>
+      </figure>
       <div class="result">
         <img src="images/result-arm.jpg" alt="The robotic arm holding a 2 lb object during dry testing">
         <p>The robotic arm was able to successfully hoist a 2 lb object in a dry environment and hold it in position based on user inputs into a dynamic model. At max extension, the electronics system was pulling about 6.1 A.</p>
@@ -366,9 +380,9 @@
     <section class="card span-6" id="next">
       <h2>Next Steps</h2>
       <div class="steps">
-        <div class="step"><div class="tag">Tether Design</div><div class="arrow">Neutrally buoyant</div></div>
-        <div class="step"><div class="tag">Better Waterproofing</div><div class="arrow">Ensuring no leakage into the submersible</div></div>
-        <div class="step"><div class="tag">Radiation Proofing</div><div class="arrow">Ensuring radiation proofing under operating conditions</div></div>
+        <div class="step"><div class="tag">Tether Design</div><div class="arrow">Neutrally buoyant tether</div></div>
+        <div class="step"><div class="tag">Better Waterproofing</div><div class="arrow">No leakage into the submersible</div></div>
+        <div class="step"><div class="tag">Radiation Proofing</div><div class="arrow">Radiation proof under operating conditions</div></div>
       </div>
     </section>
 
