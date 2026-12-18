@@ -190,6 +190,13 @@
   .team-photo { border-radius:24px; width:100%; max-height:520px; object-fit:cover; object-position:center 60%; margin-bottom:18px; }
   footer { color: rgba(255,255,255,.8); text-align: center; font-size: .85rem; margin-top: 28px; }
   footer a { color: #fff; }
+  nav.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
+  nav.tabs a {
+    text-decoration: none; color: var(--navy); font-weight: 700; font-size: .92rem;
+    padding: 7px 16px; border-radius: 999px; background: #fff; border: 2px solid #fff;
+  }
+  nav.tabs a:hover, nav.tabs a:focus-visible { background: #e8f1f7; }
+  nav.tabs a[aria-current="page"] { background: var(--green); border-color: var(--green); color: #0f2a12; }
 </style>
 </head>
 <body>
@@ -202,6 +209,15 @@
     <p class="team">Joseph Long, Tim McCloskey, Soumik Chakraborty, David Hand, Reuel John</p>
     <p class="meta">Mechanical &amp; Materials Science · Swanson School of Engineering · In partnership with the Naval Nuclear Laboratory</p>
   </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="propulsion.html">Propulsion Subsystem</a>
+    <a href="robot-arm.html">Robot Arm</a>
+    <a href="frame.html">Frame</a>
+    <a href="controls.html">Controls</a>
+    <a href="cost.html">Cost Breakdown</a>
+  </nav>
 
   <nav class="jump" aria-label="Sections">
     <a href="#abstract">Abstract</a>

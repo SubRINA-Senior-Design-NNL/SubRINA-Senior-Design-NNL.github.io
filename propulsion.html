@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propulsion Subsystem | SubRINA</title>
+<meta name="description" content="SubRINA propulsion: eight vectored thrusters, thrust and moment equations, allocation matrix, measured thrust data, top speed and power.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner small">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Propulsion Subsystem</p>
+    <p class="meta">Subaquatic Research Into Naval Applications · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="propulsion.html" aria-current="page">Propulsion Subsystem</a>
+    <a href="robot-arm.html">Robot Arm</a>
+    <a href="frame.html">Frame</a>
+    <a href="controls.html">Controls</a>
+    <a href="cost.html">Cost Breakdown</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card">
+      <h2>Propulsion Subsystem</h2>
+      <p class="lede">SubRINA moves with eight ApisQueen U01 brushless thrusters, each angled 45° and placed at a corner of the frame, in a layout modeled on the Chasing M2. Every thruster helps with every motion, so the vehicle can move and rotate along all six axes on its own, and it can keep all six even if one thruster fails.</p>
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><b>8</b><span>vectored thrusters at 45°</span></div>
+        <div class="stat"><b>10.6 N</b><span>measured full forward thrust, each</span></div>
+        <div class="stat"><b>~38 N</b><span>calculated surge thrust, all 8</span></div>
+        <div class="stat"><b>~54 N</b><span>calculated vertical thrust, all 8</span></div>
+        <div class="stat"><b>6 DOF</b><span>independent control, even with 1 thruster lost</span></div>
+      </div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Subsystem Requirements</h2>
+      <ul class="sq">
+        <li>Provide independent movement in all six degrees of freedom, which makes it easier to scan an area for damage and line up on an object.</li>
+        <li>Be controllable from a microcontroller.</li>
+        <li>Give "tight", precise movement for close work near tank walls and welds.</li>
+        <li>Integrate with the frame of the submersible.</li>
+        <li>Resist particulates and radiation, and be easy to clean and decontaminate.</li>
+        <li>Be power efficient, and hold position without an active buoyancy system.</li>
+      </ul>
+      <p class="src">From the Propulsion &amp; Buoyancy preliminary design review (David Hand, Reuel John).</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Why Eight Thrusters</h2>
+      <p>The team compared three thruster layouts based on commercial drones: an 8-thruster layout like the Chasing M2, a 6-thruster layout like the QYSEA Fifish V-EVO and a 4-thruster layout like the Gladius Mini S, with the BlueROV2 as a reference. A Pugh chart picked the 8-thruster design.</p>
+      <ul class="sq">
+        <li><b>Full 6-DOF control:</b> surge, sway, heave, roll, pitch and yaw are each produced by a fixed pattern of thruster directions, with no coupling between them.</li>
+        <li><b>Redundancy:</b> losing any one thruster still leaves all six motions available.</li>
+        <li><b>Efficiency:</b> spreading the same push over eight thrusters takes about 29% less ideal power than using four (actuator-disk power grows as T<sup>1.5</sup>, so P<sub>8</sub>/P<sub>4</sub> ≈ 0.71).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Geometry and Coordinate System</h2>
+      <div class="feature">
+        <figure class="fig"><img src="images/thrusters.png" alt="Thruster layout on the SubRINA frame"><figcaption>Thruster placement on the frame.</figcaption></figure>
+        <div>
+          <p>The body frame has x forward, y to port and z up, with the origin at the centre of the vehicle. Each thruster sits at a corner of a box l × w × h and points along a direction set by two angles: γ (up from the horizontal plane) and θ (around the vertical axis). SubRINA uses γ = θ = 45°.</p>
+          <div class="eq">l = w = 0.5842 m (23 in), &nbsp; h = 0.381 m (15 in), &nbsp; γ = θ = 45°<br>
+          <b>d</b><sub>1</sub> = [ l/2, w/2, h/2 ] &nbsp;(position of thruster 1; the others mirror it)<br>
+          <b>F</b><sub>i</sub> = F<sub>i</sub> [ cos γ cos θ, cos γ sin θ, sin γ ]
+          <small>Thrusters 1–4 are at the front (1 port-top, 2 starboard-top, 3 starboard-bottom, 4 port-bottom) and 5–8 at the back in the same order.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Force Equations</h2>
+      <p>Adding the eight thrust vectors gives the net force on the vehicle. The signs come from which way each thruster points.</p>
+      <div class="eq">T<sub>x</sub> = (F<sub>1</sub>+F<sub>2</sub>+F<sub>3</sub>+F<sub>4</sub>−F<sub>5</sub>−F<sub>6</sub>−F<sub>7</sub>−F<sub>8</sub>) cos γ cos θ<br>
+      T<sub>y</sub> = (−F<sub>1</sub>+F<sub>2</sub>+F<sub>3</sub>−F<sub>4</sub>−F<sub>5</sub>+F<sub>6</sub>+F<sub>7</sub>−F<sub>8</sub>) cos γ sin θ<br>
+      T<sub>z</sub> = (−F<sub>1</sub>−F<sub>2</sub>+F<sub>3</sub>+F<sub>4</sub>−F<sub>5</sub>−F<sub>6</sub>+F<sub>7</sub>+F<sub>8</sub>) sin γ</div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Moment Equations</h2>
+      <p>The moment from each thruster is <b>M</b><sub>i</sub> = <b>d</b><sub>i</sub> × <b>F</b><sub>i</sub>. Summed over all eight, the sign patterns are:</p>
+      <div class="eq">M<sub>x</sub> ∝ (−F<sub>1</sub>+F<sub>2</sub>−F<sub>3</sub>+F<sub>4</sub>−F<sub>5</sub>+F<sub>6</sub>−F<sub>7</sub>+F<sub>8</sub>)<br>
+      M<sub>y</sub> ∝ (F<sub>1</sub>+F<sub>2</sub>−F<sub>3</sub>−F<sub>4</sub>−F<sub>5</sub>−F<sub>6</sub>+F<sub>7</sub>+F<sub>8</sub>)<br>
+      M<sub>z</sub> ∝ (−F<sub>1</sub>+F<sub>2</sub>+F<sub>3</sub>−F<sub>4</sub>+F<sub>5</sub>−F<sub>6</sub>−F<sub>7</sub>+F<sub>8</sub>)
+      <small>Exact moment arms per unit thrust (from r × u): roll 0.111 m, pitch 0.302 m, yaw 0.292 m. The code review found that the closed-form moment-arm terms in the report's Eq. 2-2 had one sign wrong in the pitch and yaw rows; the correct arms are d<sub>z</sub> cos γ cos θ + d<sub>x</sub> sin γ (pitch) and d<sub>x</sub> cos γ sin θ + d<sub>y</sub> cos γ cos θ (yaw). The sign patterns above are correct.</small></div>
+    </section>
+
+    <section class="card">
+      <h2>Allocation Matrix</h2>
+      <p>Written as a matrix, the six equations become <b>w</b> = B <b>f</b>, where <b>f</b> is the list of eight thruster forces and <b>w</b> is the force and moment on the vehicle. The controller runs this backwards: it takes the motion the pilot asks for and works out the eight thruster commands with the pseudo-inverse, <b>f</b> = B<sup>+</sup> <b>w</b>.</p>
+      <div class="table-scroll"><table class="data">
+        <tr><th>Row</th><th class="num">T1</th><th class="num">T2</th><th class="num">T3</th><th class="num">T4</th><th class="num">T5</th><th class="num">T6</th><th class="num">T7</th><th class="num">T8</th></tr>
+        <tr><th>T<sub>x</sub></th><td class="num">0.5</td><td class="num">0.5</td><td class="num">0.5</td><td class="num">0.5</td><td class="num">−0.5</td><td class="num">−0.5</td><td class="num">−0.5</td><td class="num">−0.5</td></tr>
+<tr><th>T<sub>y</sub></th><td class="num">−0.5</td><td class="num">0.5</td><td class="num">0.5</td><td class="num">−0.5</td><td class="num">−0.5</td><td class="num">0.5</td><td class="num">0.5</td><td class="num">−0.5</td></tr>
+<tr><th>T<sub>z</sub></th><td class="num">−0.707</td><td class="num">−0.707</td><td class="num">0.707</td><td class="num">0.707</td><td class="num">−0.707</td><td class="num">−0.707</td><td class="num">0.707</td><td class="num">0.707</td></tr>
+<tr><th>M<sub>x</sub> (roll, m)</th><td class="num">−0.111</td><td class="num">0.111</td><td class="num">−0.111</td><td class="num">0.111</td><td class="num">−0.111</td><td class="num">0.111</td><td class="num">−0.111</td><td class="num">0.111</td></tr>
+<tr><th>M<sub>y</sub> (pitch, m)</th><td class="num">0.302</td><td class="num">0.302</td><td class="num">−0.302</td><td class="num">−0.302</td><td class="num">−0.302</td><td class="num">−0.302</td><td class="num">0.302</td><td class="num">0.302</td></tr>
+<tr><th>M<sub>z</sub> (yaw, m)</th><td class="num">−0.292</td><td class="num">0.292</td><td class="num">0.292</td><td class="num">−0.292</td><td class="num">0.292</td><td class="num">−0.292</td><td class="num">−0.292</td><td class="num">0.292</td></tr>
+      </table></div>
+      <div class="eq">B Bᵀ = diag( 2, 2, 4, 0.099, 0.729, 0.683 )
+      <small>Every off-diagonal term is zero, which proves that the six motions are independent: asking for one never produces another.</small></div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Thruster Patterns, 8 Active</h2>
+      <p>F means a thruster pushes forward along its axis and R means it runs in reverse. These patterns (report Table 2-1) were reproduced exactly from B<sup>+</sup> in the verification run.</p>
+      <table class="data"><tr><th>Motion</th><th>T1 … T8</th></tr>
+      <tr><td>+x surge (forward)</td><td class="pattern">F F F F R R R R</td></tr>
+<tr><td>+y sway (port)</td><td class="pattern">R F F R R F F R</td></tr>
+<tr><td>+z heave (up)</td><td class="pattern">R R F F R R F F</td></tr>
+<tr><td>+θx roll</td><td class="pattern">R F R F R F R F</td></tr>
+<tr><td>+θy pitch</td><td class="pattern">F F R R R R F F</td></tr>
+<tr><td>+θz yaw</td><td class="pattern">R F F R F R R F</td></tr></table>
+    </section>
+
+    <section class="card span-6">
+      <h2>Thruster Patterns, 4 Active</h2>
+      <p>The same motions can be made with four thrusters by adding a "null-space" combination that cancels the other four (report Table 2-2). One of the four options for each motion is shown; 0 means the thruster is off.</p>
+      <table class="data"><tr><th>Motion</th><th>T1 … T8</th></tr>
+      <tr><td>+x surge</td><td class="pattern">F F F F 0 0 0 0</td></tr>
+<tr><td>+y sway</td><td class="pattern">0 F F 0 0 F F 0</td></tr>
+<tr><td>+z heave</td><td class="pattern">0 0 F F 0 0 F F</td></tr>
+<tr><td>+θx roll</td><td class="pattern">R F R F 0 0 0 0</td></tr>
+<tr><td>+θy pitch</td><td class="pattern">F F 0 0 0 0 F F</td></tr>
+<tr><td>+θz yaw</td><td class="pattern">0 F F 0 F 0 0 F</td></tr></table>
+    </section>
+
+    <section class="card span-6">
+      <h2>Combining Motions</h2>
+      <p>Because the system is linear, motions add. To rise while rolling, the controller adds the +z pattern and the −θx pattern, scaled by how much of each the pilot wants. The verification run checked this case: the summed thruster commands</p>
+      <div class="eq">f = [ −0.06, −0.29, 0.29, 0.06, −0.06, −0.29, 0.29, 0.06 ]</div>
+      <p>give back exactly 1 unit of heave and −0.1 units of roll, with nothing else.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Fault Tolerance and Reaction Torque</h2>
+      <ul class="sq">
+        <li><b>One thruster out:</b> any single failure still leaves full 6-DOF control.</li>
+        <li><b>Two thrusters out:</b> 6-DOF control remains only if the two are in different groups, {1, 3, 6, 8} and {2, 4, 5, 7}.</li>
+        <li><b>Propeller spin:</b> a spinning propeller twists the vehicle the opposite way. The build uses four clockwise and four counter-clockwise thrusters, assigned by those same two groups, so the twisting cancels when the thrusters run together.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Measured Thrust and Power</h2>
+      <div class="feature">
+        <figure class="fig"><img src="images/thrust-rig.jpg" alt="Thruster test rig in a water tank"><figcaption>Lever test rig: a thruster on one arm, a scale on the other.</figcaption></figure>
+        <div>
+          <p>Each thruster was tested at 12 V across the full ESC signal range, 1000 to 2000 µs in 50 µs steps, on a lever rig. The scale reading is converted to thrust through the lever ratio:</p>
+          <div class="eq">T = (scale reading in g ÷ 1000) × 9.81 × (5.05 ÷ 8.75) &nbsp; N</div>
+          <ul class="sq">
+            <li><b>Full forward:</b> about 1085 g (10.6 N) at 5.9 A, 70.8 W.</li>
+            <li><b>Full reverse:</b> about 857 g (8.4 N) at 5.3 A, 63 W.</li>
+            <li><b>Dead band:</b> almost no thrust between about 1450 and 1550 µs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:0">
+        <figure class="fig span-6"><img src="images/thrust-curve.jpg" alt="Thrust versus pulse width chart"><figcaption>Thrust vs. pulse width. Cubic fit: T = 11.1 − 2.08x + 0.141x² − 0.00433x³ N (R² = 0.993), where x counts 50 µs steps down from 2000 µs.</figcaption></figure>
+        <figure class="fig span-6"><img src="images/power-curve.jpg" alt="Power versus pulse width chart"><figcaption>Power vs. pulse width. Quadratic fit: P = 69.3 − 14.4x + 0.723x² W, where x counts 50 µs steps up from 1000 µs.</figcaption></figure>
+      </div>
+      <div class="table-scroll"><table class="data" style="margin-top:14px">
+        <tr><th class="num">Pulse width (µs)</th><th class="num">Thrust (N)</th><th class="num">Current (A)</th><th class="num">Power (W)</th></tr>
+        <tr><td class="num">2000</td><td class="num">10.6</td><td class="num">5.9</td><td class="num">~71</td></tr>
+<tr><td class="num">1950</td><td class="num">9.4</td><td class="num">4.7</td><td class="num">–</td></tr>
+<tr><td class="num">1900</td><td class="num">7.9</td><td class="num">3.6</td><td class="num">–</td></tr>
+<tr><td class="num">1850</td><td class="num">6.2</td><td class="num">2.6</td><td class="num">–</td></tr>
+<tr><td class="num">1800</td><td class="num">5.0</td><td class="num">1.8</td><td class="num">–</td></tr>
+<tr><td class="num">1750</td><td class="num">3.8</td><td class="num">1.2</td><td class="num">–</td></tr>
+<tr><td class="num">1700</td><td class="num">2.4</td><td class="num">0.7</td><td class="num">–</td></tr>
+<tr><td class="num">1650</td><td class="num">1.4</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1600</td><td class="num">0.55</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1550</td><td class="num">0.1</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1500</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">1450</td><td class="num">−0.05</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1400</td><td class="num">−0.44</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1350</td><td class="num">−1.07</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1300</td><td class="num">−1.89</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1250</td><td class="num">−2.91</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1200</td><td class="num">−3.89</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1150</td><td class="num">−5.24</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1100</td><td class="num">−6.73</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1050</td><td class="num">−7.30</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td class="num">1000</td><td class="num">−7.9 to −8.4</td><td class="num">5.8</td><td class="num">~70</td></tr>
+      </table></div>
+      <p class="src">Thruster 1 (counter-clockwise) at 12 V, from the team's individual thrust data sheet. Dashes are points where current was not recorded.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Vehicle Thrust</h2>
+      <p>With the measured thrust, the force the whole vehicle can make in each direction follows from the force equations. For surge, four thrusters push forward at full forward thrust and four run in reverse:</p>
+      <div class="eq">T<sub>x</sub> = cos 45° cos 45° × (4 × 10.64 + 4 × 8.41) = 0.5 × 76.2 = <b>38.1 N</b><br>
+      T<sub>z</sub> = sin 45° × (4 × 10.64 + 4 × 8.41) = <b>53.9 N</b></div>
+      <p>Sway is the same as surge, 38.1 N. These are this page's calculation from the measured data, assuming every thruster matches thruster 1. The team's earlier speed estimates used a more cautious 24 N.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Top Speed</h2>
+      <p>At top speed, thrust equals drag:</p>
+      <div class="eq">T = ½ ρ C<sub>d</sub> A v² &nbsp; → &nbsp; v = √( 2T ÷ (ρ C<sub>d</sub> A) ) &nbsp;&nbsp; (ρ = 998 kg/m³)</div>
+      <table class="data">
+        <tr><th class="num">C<sub>d</sub></th><th class="num">Frontal area (m²)</th><th class="num">v at 24 N (m/s)</th><th class="num">v at 38.1 N (m/s)</th></tr>
+        <tr><td class="num">2.1</td><td class="num">0.0929</td><td class="num">0.50</td><td class="num">0.63</td></tr>
+<tr><td class="num">2.3</td><td class="num">0.1394</td><td class="num">0.39</td><td class="num">0.49</td></tr>
+<tr><td class="num">2.5</td><td class="num">0.2477</td><td class="num">0.28</td><td class="num">0.35</td></tr>
+      </table>
+      <p>The 24 N column is the team's buoyancy sheet. The last column uses the measured thrust. Both stay well under the 1 m/s target in specification S7-P, which the team flagged as unlikely with U01 thrusters.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Power Budget</h2>
+      <div class="eq">All 8 at full: 8 × 70.8 W = <b>566 W</b> &nbsp;(≈ 47 A at 12 V)<br>
+      Battery: 12 V × 20 Ah = 240 Wh &nbsp; → &nbsp; 240 ÷ 566 × 60 ≈ <b>25 min</b> at full thrust nonstop</div>
+      <p>Real driving rarely holds every thruster at full, but the electronics and arm also draw power, and the measured runtime in testing was about 15 minutes.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Buoyancy and Stability</h2>
+      <table class="data">
+        <tr><th>Part</th><th class="num">Mass (kg)</th><th class="num">Weight (N)</th><th class="num">Buoyancy (N)</th></tr>
+        <tr><td>Vehicle (hull, frame, thrusters)</td><td class="num">5.75</td><td class="num">56.41</td><td class="num">78.48</td></tr>
+        <tr><td>Electronics</td><td class="num">0.63</td><td class="num">–</td><td class="num">–</td></tr>
+        <tr><td>Robot arm</td><td class="num">1.241</td><td class="num">12.17</td><td class="num">8.78</td></tr>
+        <tr class="total"><td>Total mass</td><td class="num">7.621</td><td class="num"></td><td class="num"></td></tr>
+      </table>
+      <p>The team's sheet finds SubRINA slightly positively buoyant (a required added buoyancy of −7.5 N), so no foam was needed and the thrusters hold depth. The centre of buoyancy sits about 3.2 in above the centre of gravity, so the vehicle rights itself.</p>
+      <div class="eq">Righting stiffness ≈ g (m<sub>disp</sub> z<sub>CB</sub> − m z<sub>CG</sub>) = 6.6 N·m per radian</div>
+      <p class="src">Masses, CG and CB from the team's 11.18.26 buoyancy calculation. The stiffness uses the same formula as the control code's mass model.</p>
+    </section>
+
+    <section class="card">
+      <h2>Design-Stage Equations</h2>
+      <p>The down-selection script compared the four layouts with these equations before real thruster data existed. Its inputs were placeholders, so only the method is listed here; the measured results above replace its numbers.</p>
+      <div class="eq">Drag: F<sub>D</sub> = ½ ρ C<sub>d</sub> A v² &nbsp;&nbsp;·&nbsp;&nbsp; Thrust to accelerate: T = m a + F<sub>D</sub><br>
+      Actuator-disk induced velocity: v<sub>i</sub> = √( T ÷ (2 ρ A<sub>prop</sub>) ) &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>ideal</sub> = T v<sub>i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>elec</sub> = P<sub>ideal</sub> ÷ η<br>
+      Roll stability: K<sub>φ</sub> = W · BG<sub>z</sub> &nbsp;&nbsp;·&nbsp;&nbsp; Natural period: T<sub>n</sub> = 2π √( I ÷ K<sub>φ</sub> )<br>
+      Specimen load: M = W<sub>specimen</sub> × reach (2 lb at 0.35 m gives 3.11 N·m) &nbsp;&nbsp;·&nbsp;&nbsp; Allocation check: rank(B) = 6</div>
+      <p class="src">Sources: 8-Propeller Propulsion Subsystem Preliminary Design Integration (David Hand), Propulsion_Calculations.m, Individual Thrust Data, buoyancy calcs, the Final Presentation, and the verification report in the <a href="https://github.com/SubRINA-Senior-Design-NNL/Senior_Design">Senior_Design repository</a>.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>

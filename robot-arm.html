@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm | SubRINA</title>
+<meta name="description" content="SubRINA robot arm: kinematics, centre of gravity model, servo torque, and how the arm tips the vehicle.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner small">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Robot Arm Subsystem</p>
+    <p class="meta">Subaquatic Research Into Naval Applications · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="propulsion.html">Propulsion Subsystem</a>
+    <a href="robot-arm.html" aria-current="page">Robot Arm</a>
+    <a href="frame.html">Frame</a>
+    <a href="controls.html">Controls</a>
+    <a href="cost.html">Cost Breakdown</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card">
+      <h2>Robot Arm</h2>
+      <p class="lede">SubRINA's arm hangs under the hull and reaches out to grab objects off the tank floor. It has three degrees of freedom: a shoulder servo, an elbow servo and a gripper. The model on this page works out where the arm's weight sits (its centre of gravity, CG) for any pose, how much torque each servo needs, and how moving the arm tips the whole vehicle.</p>
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><b>3 DOF</b><span>shoulder, elbow, gripper</span></div>
+        <div class="stat"><b>20.5 in</b><span>maximum reach from the shoulder</span></div>
+        <div class="stat"><b>150 kg·cm</b><span>rated servo torque (12 V, 8 A)</span></div>
+        <div class="stat"><b>2 lb</b><span>lifted dry in testing</span></div>
+      </div>
+    </section>
+
+    <section class="card span-6">
+      <figure class="fig"><img src="images/arm-cad-side.jpg" alt="CAD model of the robot arm"><figcaption>Arm CAD: shoulder bracket, aluminum tube link, elbow and gripper.</figcaption></figure>
+    </section>
+    <section class="card span-6">
+      <h2>How It Is Built</h2>
+      <ul class="sq">
+        <li><b>Servos:</b> three 150 kg·cm (about 14.7 N·m) servos drive the shoulder, elbow and gripper.</li>
+        <li><b>Links:</b> 7/8 in OD aluminum tube with a 0.049 in wall, joined by quick-clamp fittings and 3D-printed brackets.</li>
+        <li><b>Gripper:</b> a 3D-printed claw at the end of the long link.</li>
+        <li><b>Control:</b> the servos plug into the Navigator's PWM outputs 9, 10 and 11, and the pilot drives them from the same laptop program that flies the sub.</li>
+      </ul>
+    </section>
+
+    <section class="card span-6">
+      <h2>Geometry and Weights</h2>
+      <p>The arm is modeled as a planar two-link arm. Link 1 is an L-shaped bracket from the shoulder (servo 1) to the elbow (servo 2); link 2 runs from the elbow to the gripper.</p>
+      <table class="data">
+        <tr><th>Quantity</th><th class="num">Value</th></tr>
+        <tr><td>L<sub>1</sub>, shoulder to bracket bend</td><td class="num">6.000 in</td></tr>
+        <tr><td>L<sub>2</sub>, bend to elbow</td><td class="num">1.469 in</td></tr>
+        <tr><td>L<sub>3</sub>, elbow to gripper</td><td class="num">14.313 in</td></tr>
+        <tr><td>L<sub>12</sub> = √(L<sub>1</sub>² + L<sub>2</sub>²), shoulder to elbow</td><td class="num">6.177 in</td></tr>
+        <tr><td>φ = atan(L<sub>2</sub>/L<sub>1</sub>), bracket offset angle</td><td class="num">13.76°</td></tr>
+        <tr><td>Reach range R<sub>min</sub> to R<sub>max</sub></td><td class="num">8.44 to 20.49 in</td></tr>
+      </table>
+      <table class="data">
+        <tr><th>Part</th><th class="num">Weight (lb)</th><th>Where it acts</th></tr>
+        <tr><td>Servo 1 (shoulder)</td><td class="num">0.201</td><td>shoulder pivot</td></tr>
+        <tr><td>Link 1 bracket</td><td class="num">0.114</td><td>split between its two legs by length, at each leg's midpoint</td></tr>
+        <tr><td>Servo 2 (elbow)</td><td class="num">0.201</td><td>elbow</td></tr>
+        <tr><td>Link 2 tube</td><td class="num">0.245</td><td>halfway along L<sub>3</sub></td></tr>
+        <tr><td>Gripper</td><td class="num">0.488</td><td>end of the arm</td></tr>
+        <tr><td>Payload (when held)</td><td class="num">1.0</td><td>end of the arm</td></tr>
+      </table>
+    </section>
+
+    <section class="card span-6">
+      <h2>Kinematics</h2>
+      <p>The pilot steers the gripper point directly, by its distance r from the shoulder and its angle θ below the mount. The code turns that into joint angles with the law of cosines (inverse kinematics):</p>
+      <div class="eq">cos α = ( r² + L<sub>12</sub>² − L<sub>3</sub>² ) ÷ ( 2 r L<sub>12</sub> )<br>
+      θ<sub>1</sub> = θ + φ + α &nbsp;&nbsp;(angle of link 1)<br>
+      bend = L<sub>1</sub> ( cos θ<sub>1</sub>, sin θ<sub>1</sub> )<br>
+      elbow = L<sub>12</sub> ( cos(θ<sub>1</sub> − φ), sin(θ<sub>1</sub> − φ) )<br>
+      gripper = r ( cos θ, sin θ )<br>
+      θ<sub>2</sub> = atan2( gripper<sub>y</sub> − elbow<sub>y</sub>, gripper<sub>x</sub> − elbow<sub>x</sub> )
+      <small>y is measured downward from the mount, so the arm hangs below the sub. A move is refused if it would push link 1 above the mount, send a servo past its range, or ask for r outside R<sub>min</sub> to R<sub>max</sub>.</small></div>
+      <p>Running it forwards (forward kinematics) from the servo angles the arm actually reached gives the live pose, which the CG model and the 3-D display use.</p>
+    </section>
+
+    <section class="card">
+      <h2>Centre of Gravity Model</h2>
+      <p>The arm's CG is the weight-averaged position of its parts. The code computes it twice: once for the whole arm, and once for the moving parts only (everything except the shoulder servo, which does not move).</p>
+      <div class="eq">x<sub>CG</sub> = Σ w<sub>i</sub> x<sub>i</sub> ÷ Σ w<sub>i</sub> &nbsp;&nbsp;&nbsp; y<sub>CG</sub> = Σ w<sub>i</sub> y<sub>i</sub> ÷ Σ w<sub>i</sub>
+      <small>Parts: shoulder servo at the pivot, the bracket's two legs at their midpoints, the elbow servo at the elbow, link 2 at its midpoint, the gripper and any payload at the end.</small></div>
+      <figure class="fig" style="margin-top:10px"><img src="images/arm-cg-diagram.svg" alt="Diagram of the arm in two poses with its centre of gravity marked"><figcaption>The arm's CG in two poses, with and without a 1 lb payload, drawn to scale from the model. Coordinates are inches from the shoulder: x out along the reach, y down.</figcaption></figure>
+      <div class="table-scroll"><table class="data" style="margin-top:12px">
+        <tr><th>Pose</th><th class="num">CG empty (in)</th><th class="num">CG with 1 lb (in)</th><th class="num">Shoulder torque empty (kg·cm)</th><th class="num">Shoulder torque with 1 lb (kg·cm)</th><th class="num">Elbow torque with 1 lb (kg·cm)</th></tr>
+        <tr><td>Home pose (θ = 21°)</td><td class="num">(8.1, 4.8)</td><td class="num">(11.5, 5.4)</td><td class="num">12</td><td class="num">30</td><td class="num">27</td></tr><tr><td>Reaching down at 45°</td><td class="num">(7.6, 8.7)</td><td class="num">(10.5, 11.1)</td><td class="num">11</td><td class="num">27</td><td class="num">22</td></tr><tr><td>Full horizontal reach</td><td class="num">(11.9, 0.3)</td><td class="num">(15.7, 0.2)</td><td class="num">17</td><td class="num">41</td><td class="num">27</td></tr>
+      </table></div>
+      <p class="src">Computed on this page with the equations and part weights from the team's Robot_Arm script. Torques are in air.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Torque Model</h2>
+      <p>Gravity pulls each part straight down, so the torque a servo must hold is each weight times its horizontal distance from that servo:</p>
+      <div class="eq">τ<sub>shoulder</sub> = Σ w<sub>i</sub> x<sub>i</sub> &nbsp;(all moving parts)<br>
+      τ<sub>elbow</sub> = Σ w<sub>j</sub> ( x<sub>j</sub> − x<sub>elbow</sub> ) &nbsp;(link 2, gripper, payload)</div>
+      <p>The worst case is the arm stretched out level. There the shoulder needs about 17 kg·cm empty, 41 kg·cm holding 1 lb, and 64 kg·cm holding the required 2 lb. All are under the 150 kg·cm rating.</p>
+      <p>Underwater the arm weighs much less. The buoyancy sheet gives the arm a weight of 12.17 N and a buoyancy of 8.78 N, so it only pulls down with about 3.4 N.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Torque Testing</h2>
+      <div class="feature" style="grid-template-columns:1fr 1.4fr">
+        <figure class="fig"><img src="images/arm-torque-test.jpg" alt="Servo torque test on the bench"></figure>
+        <div>
+          <p>The team bench-tested a servo against the arm's weight plus a water bottle, a load of 85.32 kg·cm. The servo did not hold it: it drew at most 5.77 A at 12 V because the bench supply tops out near 6 A, while the 150 kg·cm rating assumes 8 A.</p>
+          <p>The finished arm lifted 2 lb dry, drawing about 6.1 A at full extension.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Dynamic Model: Arm and Vehicle Together</h2>
+      <p>The arm is a large share of the vehicle's mass, so moving it shifts the whole sub's CG and tips it. The control program runs the arm model live: every frame the servos move toward their commanded angles at a set joint speed, and the CG of every part is placed in the sub's body frame and combined with the hull.</p>
+      <div class="eq">CG<sub>total</sub> = ( m<sub>hull</sub> CG<sub>hull</sub> + Σ m<sub>arm,i</sub> CG<sub>arm,i</sub> ) ÷ m<sub>total</sub><br>
+      Pitch moment = g ( m x<sub>CG</sub> − m<sub>disp</sub> x<sub>CB</sub> ) &nbsp;&nbsp;·&nbsp;&nbsp; Roll moment = g ( m<sub>disp</sub> y<sub>CB</sub> − m y<sub>CG</sub> )<br>
+      Righting lever = m<sub>disp</sub> z<sub>CB</sub> − m z<sub>CG</sub> &nbsp;&nbsp;·&nbsp;&nbsp; Passive tilt = atan2( moment, righting lever )
+      <small>m is the vehicle's mass and m<sub>disp</sub> the mass of water it displaces. The vehicle is stable while the righting lever is positive.</small></div>
+      <p>Using the team's CG and CB values from the 11.18.26 buoyancy sheet (mass 7.621 kg, displaced water 8.90 kg):</p>
+      <table class="data">
+        <tr><th>Arm position</th><th class="num">CG (in)</th><th class="num">CB (in)</th><th class="num">Passive tilt</th></tr>
+        <tr><td>Stowed</td><td class="num">(0.159, 0.003, −1.427)</td><td class="num">(0.199, 0.004, 1.774)</td><td class="num">-1.2°</td></tr>
+        <tr><td>Extended</td><td class="num">(2.113, 0.003, −1.346)</td><td class="num">(1.407, 0.004, 1.824)</td><td class="num">7.7°</td></tr>
+      </table>
+      <p>Left alone, the sub would lean about 8° toward the side the arm reaches. Holding it level takes about 0.89 N·m from the thrusters, which ArduSub's stabilize mode supplies automatically, and which is a small part of what the thrusters can produce.</p>
+    </section>
+
+    <section class="card span-7">
+      <figure class="fig"><img src="images/arm-sim-pickup.png" alt="Simulated pitch, roll, depth and thruster load during an arm pick-up"><figcaption>Simulated pick-up with placeholder mass properties: arm out at 5 s, grab 1 kg at 12 s, retract at 28 s, release at 36 s.</figcaption></figure>
+    </section>
+    <section class="card span-5">
+      <h2>Simulated Pick-Up</h2>
+      <p>The code's simulator compares three ways of holding the sub level while the arm works:</p>
+      <ul class="sq">
+        <li><b>A, stabilizer only:</b> the sub pitches about 8° and drops 0.1 m when it grabs 1 kg, then takes about 5 s to recover. Retracting the arm kicks it 6° the other way.</li>
+        <li><b>B, arm-aware with learned payload:</b> the same dip on the grab, then holds steady once it has learned the payload's weight.</li>
+        <li><b>C, arm-aware with payload entered:</b> stays within about 1° and barely moves in depth.</li>
+      </ul>
+      <p>Grabbing the load raises the busiest thruster from about 20% to 53% of its output.</p>
+      <p class="src">The plot's mass properties are placeholders, as its title says, so it shows the trend rather than exact angles.</p>
+    </section>
+
+    <section class="card span-6">
+      <figure class="fig"><img src="images/arm-fea.jpg" alt="FEA stress plot of the shoulder bracket"><figcaption>Preliminary FEA of the redesigned bracket (Ansys).</figcaption></figure>
+    </section>
+    <section class="card span-6">
+      <h2>Design Iterations</h2>
+      <ul class="sq">
+        <li><b>Brackets:</b> the first brackets failed in a trial run, so the team redesigned them, checked the new design with FEA, and reprinted.</li>
+        <li><b>Waterproofing, try 1:</b> Loctite seals plus mineral oil. The demo motor, which had no waterproof rating, ran for an hour.</li>
+        <li><b>Waterproofing, try 2:</b> Loctite, epoxy on the circuit board and mineral oil. The epoxy locked the shaft, and new motors were ordered.</li>
+        <li><b>Pilot controls:</b> arrow keys move the gripper point, G opens and closes the gripper, Space marks a payload as held, and Z returns the arm home.</li>
+      </ul>
+      <p class="src">Sources: Final Presentation, NNL Presentation 11/18, buoyancy calcs, and the Robot_Arm and rcsv_with_arm code in the <a href="https://github.com/SubRINA-Senior-Design-NNL/Senior_Design">Senior_Design repository</a>.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>

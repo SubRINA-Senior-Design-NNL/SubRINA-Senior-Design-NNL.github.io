@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls | SubRINA</title>
+<meta name="description" content="SubRINA controls: system diagram, power and signal flow, ArduSub stabilization, pilot display and keyboard controls.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner small">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Controls Subsystem</p>
+    <p class="meta">Subaquatic Research Into Naval Applications · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="propulsion.html">Propulsion Subsystem</a>
+    <a href="robot-arm.html">Robot Arm</a>
+    <a href="frame.html">Frame</a>
+    <a href="controls.html" aria-current="page">Controls</a>
+    <a href="cost.html">Cost Breakdown</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card">
+      <h2>Controls</h2>
+      <p class="lede">SubRINA is flown from a laptop through an Ethernet tether. A Raspberry Pi 4 with a Blue Robotics Navigator board runs ArduSub on the sub. It reads the pilot's commands, keeps the vehicle level with its motion sensor, and splits each command across the eight thrusters about 50 times a second.</p>
+      <figure class="fig" style="margin-top:16px"><img src="images/controls-system.png" alt="Diagram of how the RCSV is controlled, from the topside laptop through the tether to the Raspberry Pi, Navigator, ESCs and thrusters"><figcaption>How the RCSV is controlled, from a keypress to thrust.</figcaption></figure>
+    </section>
+
+    <section class="card span-6">
+      <h2>From Keypress to Thrust</h2>
+      <ol>
+        <li><b>Press a key.</b> The pilot uses the keyboard or a gamepad on the topside laptop, for example W for forward.</li>
+        <li><b>The laptop sends six numbers.</b> The program fly.py turns the keys into surge, sway, heave, roll, pitch and yaw commands, based on the team's hand calculations, and sends them over the tether.</li>
+        <li><b>ArduSub balances and mixes.</b> On the Pi, ArduSub adds a correction from the motion sensor (IMU) to hold the sub level, then splits the command across thrusters T1–T8 using the allocation table from the propulsion design.</li>
+        <li><b>The ESCs spin the thrusters.</b> Each electronic speed controller turns its PWM pulse (1100–1900 µs) into motor power. The sub moves and stays level.</li>
+      </ol>
+    </section>
+
+    <section class="card span-6">
+      <h2>Hardware</h2>
+      <ul class="sq">
+        <li><b>Computer:</b> Raspberry Pi 4 Model B with the Navigator flight controller, running BlueOS and ArduSub with a custom 8-thruster frame.</li>
+        <li><b>Thrusters:</b> 8 ApisQueen U01 thrusters with 45 A ESCs on PWM outputs 1–8.</li>
+        <li><b>Arm:</b> shoulder, elbow and gripper servos on PWM outputs 9, 10 and 11.</li>
+        <li><b>Sensors:</b> the Navigator's IMU, two USB cameras (front and down), an underwater sonar distance sensor, a pressure sensor and temperature sensors inside the hull.</li>
+        <li><b>Tether:</b> a 3 m Fathom ROV tether with four twisted pairs, carrying Ethernet only. The battery rides inside the hull.</li>
+      </ul>
+    </section>
+
+    <section class="card span-6">
+      <figure class="fig"><img src="images/navigator-wiring.jpg" alt="Navigator board with labelled connections"><figcaption>On-board connections to the Navigator: ESCs 1–8, sonar distance sensor, pressure sensor, Ethernet, two cameras, the LED light and 5 V power.</figcaption></figure>
+    </section>
+    <section class="card span-6">
+      <h2>Electronics Inside the Hull</h2>
+      <table class="data">
+        <tr><th>Part</th><th>Size (mm)</th><th class="num">Heat (W)</th></tr>
+        <tr><td>Raspberry Pi 4</td><td>85.6 × 56.5 × 17</td><td class="num">8</td></tr>
+        <tr><td>Navigator flight controller</td><td>65 × 56 × 20</td><td class="num">–</td></tr>
+        <tr><td>Buck converter, 24 V to 12 V</td><td>52 × 48 × 19</td><td class="num">24</td></tr>
+        <tr><td>Buck converter, 12 V to 5 V</td><td>–</td><td class="num">12</td></tr>
+      </table>
+      <p>The sealed hull traps heat, so the boards use heat sinks, thermal pads and aluminum plates to spread it out, and temperature sensors watch the inside of the hull.</p>
+      <p class="src">From the team's electronics calculation sheet and the Final Presentation.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Power Distribution</h2>
+      <figure class="fig"><img src="images/controls-power.png" alt="Power diagram: battery to servos and ESCs directly, and through a buck converter to the Navigator, cameras, sensors and LED"></figure>
+      <p style="margin-top:10px">The 12 V battery feeds the ESCs and the arm servos directly, since they draw the most current. A buck converter steps 12 V down to 5 V for the Navigator, which then powers the cameras, temperature sensors, LED light and distance sensor.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Signal Flow</h2>
+      <figure class="fig"><img src="images/controls-signals.png" alt="Signal diagram: computer and remote controller to the Navigator, which commands the servos and ESCs and reads the sensors"></figure>
+      <p style="margin-top:10px">The Navigator is the hub. Sensors send their data to it, the topside computer and controller send it commands, and it sends commands out to the ESCs and servos.</p>
+    </section>
+
+    <section class="card">
+      <h2>Propulsion Control Logic</h2>
+      <figure class="fig dark"><img src="images/controls-code-flow.png" alt="Flowchart: generate percent thrust vector from RC input, determine allowable power distribution and thrust distribution, convert to motor signals, output to ESCs"></figure>
+      <p style="margin-top:12px">The control code turns the pilot's input into a percent-thrust vector, then converts it into the signal each motor needs. The planned refinements, shown in grey, use the measured power and thrust curves to limit total power and to balance the vehicle using updated CG and CB values and CFD drag results.</p>
+    </section>
+
+    <section class="card span-7">
+      <figure class="fig"><img src="images/operator-display.png" alt="Pilot display with front camera view, down camera, attitude indicator, 3-D thruster view and thruster bars"><figcaption>The pilot's screen (shown here in simulator mode).</figcaption></figure>
+    </section>
+    <section class="card span-5">
+      <h2>Pilot Display</h2>
+      <p>The laptop program shows the front and down cameras, a heading tape, an attitude indicator for roll and pitch, a live 3-D view of the thruster layout, a bar for each thruster (green forward, red reverse), and the current mode, heave trim and busiest thruster.</p>
+      <p>There is no depth sensor in the build, so the pilot sets a small constant up or down thrust (heave trim) to hold depth.</p>
+    </section>
+
+    <section class="card span-6">
+      <h2>Keyboard Controls</h2>
+      <table class="data">
+        <tr><th>Key</th><th>Action</th></tr>
+        <tr><td><b>W / S</b></td><td>forward / back</td></tr>
+<tr><td><b>A / D</b></td><td>left / right</td></tr>
+<tr><td><b>R / F</b></td><td>up / down</td></tr>
+<tr><td><b>Q / E</b></td><td>turn left / right (yaw)</td></tr>
+<tr><td><b>I / K</b></td><td>pitch</td></tr>
+<tr><td><b>J / L</b></td><td>roll</td></tr>
+<tr><td><b>0</b></td><td>level the sub</td></tr>
+<tr><td><b>Shift</b></td><td>precision mode, 30% power</td></tr>
+<tr><td><b>1 / 2 / 3</b></td><td>STABILIZE / ACRO / MANUAL modes</td></tr>
+<tr><td><b>Enter / Backspace</b></td><td>arm / disarm the thrusters</td></tr>
+<tr><td><b>− / =</b></td><td>heave trim in 2% steps</td></tr>
+<tr><td><b>Arrow keys</b></td><td>move the robot arm's gripper</td></tr>
+<tr><td><b>G</b></td><td>open / close the gripper</td></tr>
+<tr><td><b>Z</b></td><td>return the arm home</td></tr>
+<tr><td><b>C</b></td><td>show the arm panel</td></tr>
+      </table>
+    </section>
+
+    <section class="card span-6">
+      <h2>Stabilization and Safety</h2>
+      <ul class="sq">
+        <li><b>Stabilize mode:</b> ArduSub holds roll and pitch with a PID controller running 400 times a second. The P and D terms push back against disturbances, and the I term cancels steady loads such as the arm holding an object.</li>
+        <li><b>Lost signal:</b> if the laptop sends nothing for 0.3 s, every thruster goes to neutral. ArduSub's own failsafe also stops the vehicle if the topside link drops.</li>
+        <li><b>Tilt limit:</b> commanded tilt is capped at 30°.</li>
+        <li><b>Arming:</b> the thrusters only spin after the pilot arms them with Enter.</li>
+        <li><b>Limp home:</b> the thruster allocation keeps all six motions with any one thruster failed.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Code</h2>
+      <p>The control software lives in the team's GitHub repository in three versions: an early version used as a benchmark, a cleaned-up rewrite by the team, and the version with the robot arm that was used in testing.</p>
+      <p class="center" style="margin-top:14px"><a class="btn" href="https://github.com/SubRINA-Senior-Design-NNL/Senior_Design">View the code on GitHub</a></p>
+      <p class="src">Sources: Final Presentation, NNL Presentation 11/18, the electronics calculation sheet, and the rcsv_control code and README in the Senior_Design repository.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>

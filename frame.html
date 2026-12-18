@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame | SubRINA</title>
+<meta name="description" content="SubRINA frame and pressure vessel: hydrostatic pressure at 50 ft, hull stress and buckling, end caps and seals.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231b4766'/><circle cx='50' cy='50' r='24' fill='%2366d24a'/></svg>">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner small">
+    <p class="course">MEMS 1043 · Senior Design · University of Pittsburgh</p>
+    <h1>SubRINA</h1>
+    <p class="sub">Frame &amp; Pressure Vessel</p>
+    <p class="meta">Subaquatic Research Into Naval Applications · In partnership with the Naval Nuclear Laboratory</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="propulsion.html">Propulsion Subsystem</a>
+    <a href="robot-arm.html">Robot Arm</a>
+    <a href="frame.html" aria-current="page">Frame</a>
+    <a href="controls.html">Controls</a>
+    <a href="cost.html">Cost Breakdown</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="card">
+      <h2>Frame and Pressure Vessel</h2>
+      <p class="lede">The frame holds everything together: an open acrylic frame carries the thrusters, arm and a sealed aluminum tube that keeps the electronics dry. The vehicle has to work at up to 50 ft of water, so this page works through the water pressure at that depth and whether the hull, end caps and seals can take it.</p>
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><b>50 ft</b><span>required working depth</span></div>
+        <div class="stat"><b>21.7 psi</b><span>water pressure at 50 ft (150 kPa)</span></div>
+        <div class="stat"><b>5 in</b><span>aluminum pressure tube, 11.8 in long</span></div>
+        <div class="stat"><b>~4×</b><span>buckling margin at 50 ft, with an assumed 2 mm wall</span></div>
+      </div>
+    </section>
+
+    <section class="card span-7">
+      <figure class="fig"><img src="images/frame-cad.jpg" alt="CAD model of the frame with the pressure vessel and thrusters"><figcaption>Frame CAD: acrylic side plates, printed brackets, the aluminum pressure vessel and eight thrusters.</figcaption></figure>
+    </section>
+    <section class="card span-5">
+      <h2>What It Is Made Of</h2>
+      <ul class="sq">
+        <li><b>Frame:</b> 0.125 in clear acrylic sheet, cut in the makerspace, joined by about 30 3D-printed brackets that also hold the thrusters.</li>
+        <li><b>Pressure vessel:</b> a 5 in (127 mm) outside-diameter aluminum tube, 11.8 in (300 mm) long.</li>
+        <li><b>End caps:</b> 3D printed and coated in two-part epoxy so the print can't soak up water.</li>
+        <li><b>Seals:</b> Buna-N (nitrile) O-rings, 3/16 in wide, between each cap and the tube, and WetLink cable penetrators where wires pass through.</li>
+        <li><b>Size:</b> 25.7 × 16.6 × 12.5 in overall. The 16.6 × 12.5 in cross-section fits the required 15 × 23 in access opening.</li>
+      </ul>
+    </section>
+
+    <section class="card span-6">
+      <h2>Step 1: Water Pressure at 50 ft</h2>
+      <p>Pressure in still water grows linearly with depth:</p>
+      <div class="eq">P = ρ g h<br>
+      h = 50 ft × 0.3048 = 15.24 m<br>
+      P = 1000 kg/m³ × 9.81 m/s² × 15.24 m = <b>149,504 Pa</b><br>
+      = <b>149.5 kPa = 21.7 psi</b> (gauge)
+      <small>Adding the atmosphere above the water gives 251 kPa (36.4 psi) absolute. The air sealed inside the hull stays at about 1 atm, so the hull feels the gauge value as a net crushing pressure.</small></div>
+      <ul class="sq">
+        <li><b>Hot tank water:</b> the tanks can be up to 140°F (60°C), where water is slightly lighter (983 kg/m³). That lowers the pressure to 147 kPa, so 1000 kg/m³ is the conservative choice.</li>
+        <li><b>Spec S6-P, 100 ft:</b> 299 kPa (43.4 psi), double the 50 ft value.</li>
+      </ul>
+    </section>
+
+    <section class="card span-6">
+      <h2>Step 2: Stress in the Tube Wall</h2>
+      <p>The tube is thin compared with its radius (r/t ≈ 31), so thin-wall pressure vessel equations apply. Under outside pressure the wall is squeezed rather than stretched, but the size of the stress is the same:</p>
+      <div class="eq">Hoop: σ<sub>h</sub> = P r ÷ t &nbsp;&nbsp;&nbsp; Axial: σ<sub>a</sub> = P r ÷ 2t<br>
+      r = (127 − 2) ÷ 2 = 62.5 mm, &nbsp; t = 2 mm<br>
+      σ<sub>h</sub> = 149,504 × 0.0625 ÷ 0.002 = <b>4.67 MPa</b><br>
+      σ<sub>a</sub> = <b>2.34 MPa</b></div>
+      <p>Against the 276 MPa yield strength of 6061-T6 aluminum, that is a safety factor of about 59. Crushing the metal is not the risk. Buckling is.</p>
+    </section>
+
+    <section class="card">
+      <h2>Step 3: Buckling Under Outside Pressure</h2>
+      <p>A thin tube under outside pressure fails by suddenly folding inward, long before the metal yields. Two standard estimates bracket the answer. The first treats the tube as infinitely long, which ignores the stiffening from the end caps and is the cautious lower bound. The second (Windenburg–Trilling) accounts for the 300 mm length between the caps.</p>
+      <div class="eq">Long tube: P<sub>cr</sub> = [ 2E ÷ (1 − ν²) ] (t ÷ D)³<br>
+      Short tube between end caps: P<sub>cr</sub> = 2.42 E (t ÷ D)<sup>2.5</sup> ÷ [ (1 − ν²)<sup>0.75</sup> ( L÷D − 0.45 √(t÷D) ) ]
+      <small>E = 69 GPa and ν = 0.33 for aluminum; D is the mean diameter; L = 300 mm.</small></div>
+      <div class="table-scroll"><table class="data">
+        <tr><th class="num">Wall t (mm)</th><th class="num">Hoop stress (MPa)</th><th class="num">Yield margin</th><th class="num">Buckling, long tube</th><th class="num">Margin</th><th class="num">Buckling, with end caps</th><th class="num">Margin</th></tr>
+        <tr><td class="num">1.5</td><td class="num">6.3</td><td class="num">44</td><td class="num">264 kPa (88 ft)</td><td class="num">1.8</td><td class="num">1214 kPa (406 ft)</td><td class="num">8.1</td></tr>
+<tr><td class="num">2.0</td><td class="num">4.7</td><td class="num">59</td><td class="num">634 kPa (212 ft)</td><td class="num">4.2</td><td class="num">2516 kPa (841 ft)</td><td class="num">16.8</td></tr>
+<tr><td class="num">3.0</td><td class="num">3.1</td><td class="num">89</td><td class="num">2193 kPa (733 ft)</td><td class="num">14.7</td><td class="num">7055 kPa (2360 ft)</td><td class="num">47.2</td></tr>
+      </table></div>
+      <div class="note"><p><b>Assumption to check:</b> the tube's wall thickness and alloy are not listed in the team's files or the listing details on the bill of materials. This page assumes a 2 mm wall of 6061-T6 aluminum. At 2 mm the tube holds 50 ft with a margin of about 4 even on the cautious estimate. At 1.5 mm that margin falls to about 1.8, so measuring the wall with calipers would confirm the result.</p></div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Step 4: End Caps</h2>
+      <p>Each end cap is pushed into the tube by the water on its face. Taking the face as the tube's inside diameter (123 mm):</p>
+      <div class="eq">F = P × π r² = 149,504 × π × 0.0615² = <b>1,776 N</b> (about 399 lbf)</div>
+      <p>Treating the cap as a flat round plate, the thickness needed to keep the bending stress at a chosen allowable σ is:</p>
+      <div class="eq">Edges simply supported: t = √( 3(3 + ν) P a² ÷ 8σ ) = <b>6.9 mm</b><br>
+      Edges clamped: t = √( 3 P a² ÷ 4σ ) = <b>5.3 mm</b>
+      <small>a = 61.5 mm, ν = 0.35, σ = 15 MPa: a printed plastic of about 30 MPa strength with a safety factor of 2. Infill and print direction lower the real strength, so a solid cap face of at least about 7 mm is the target.</small></div>
+    </section>
+
+    <section class="card span-6">
+      <h2>Step 5: Seals and the Open Frame</h2>
+      <ul class="sq">
+        <li><b>O-rings:</b> outside pressure pushes the O-ring harder into its gap, so a well-fitted seal gets tighter with depth. 21.7 psi is very low for a static nitrile O-ring; the risk is a scratched or uneven sealing surface, not the pressure itself.</li>
+        <li><b>Penetrators:</b> each cable passes through a compression gland, so wires never make a straight leak path into the hull.</li>
+        <li><b>Acrylic frame:</b> the frame is open and flooded, so water presses equally on both sides of every plate. Depth puts no crushing load on it; it only carries the thruster and arm loads through the brackets.</li>
+        <li><b>Buoyancy:</b> the rigid hull keeps its volume, so buoyancy does not change with depth. The team's buoyancy sheet showed no foam was needed, which also avoids foam compressing at depth and losing lift.</li>
+      </ul>
+    </section>
+
+    <section class="card span-5">
+      <figure class="fig"><img src="images/end-cap.jpg" alt="3D-printed end cap"><figcaption>Printed, epoxy-coated end cap.</figcaption></figure>
+    </section>
+    <section class="card span-7">
+      <h2>What Testing Showed</h2>
+      <p>The calculations say a 50 ft dive is well within what the tube can take. In testing, the problems came from sealing, not strength:</p>
+      <ul class="sq">
+        <li>Several end cap prints failed before one sealed, which delayed water testing.</li>
+        <li>The hull leaked a small amount because of defects in the aluminum tube's surface where the O-ring seals.</li>
+        <li>Fully sealing the enclosure with Loctite was the next fix on the team's list.</li>
+      </ul>
+      <p>A sealing test of the closed hull on land, before each dive, would catch these leaks before the electronics are at risk.</p>
+      <p class="src">Sources: BoM (Final Design &amp; Prototype), NNL Presentation 11/18, buoyancy calcs, the Propulsion &amp; Buoyancy adopted design (depth and temperature requirements), and Propulsion_Calculations.m (Eq. 17.1, P = ρ g h). The stress, buckling and end cap numbers are this page's own calculations with the assumptions stated.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SubRINA · MEMS 1043 Senior Design · University of Pittsburgh · December 2026</p>
+    <p>This is a student project site and is not an official website of the Naval Nuclear Laboratory or the University of Pittsburgh.</p>
+  </footer>
+</div>
+</body>
+</html>
